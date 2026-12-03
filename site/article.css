@@ -323,3 +323,15 @@ code.cmd-cs {
     height: 44px;
     opacity: 0.9;
 }
+
+.article-footer {
+    margin-top: 1.5em;
+    text-align: center;
+    font-size: 0.5em;
+}
+
+.article-footer a {
+    opacity: 0.65;
+    font-size: 1.7em;
+}
+
