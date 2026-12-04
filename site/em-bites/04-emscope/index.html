@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Introducing EM•Scope</title>
+        <link rel="icon" type="image/png" href="../../favicon.png" />
+        <link rel="stylesheet" href="../../article.css" />
+        <!-- Review only. Remove these styles when the figures replace the slots. -->
+        <style>
+            .figure-slot {
+                display: grid;
+                place-items: center;
+                min-height: 64px;
+                padding: 10px;
+                border: 1px dashed var(--muted);
+                color: var(--muted);
+                font-size: 13px;
+                text-align: center;
+            }
+            .figure-slot + .figure-slot {
+                margin-top: 6px;
+            }
+            .figure-slot.collection {
+                min-height: 132px;
+            }
+            .figure-slot.waveform {
+                min-height: 100px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="viewport">
+            <div class="page">
+                <div
+                    class="frame"
+                    role="document"
+                    aria-label="Introducing EM•Scope"
+                >
+                    <header class="masthead">
+                        <h1>
+                            Introducing EM<span class="em-bull"></span>Scope
+                        </h1>
+                        <div class="masthead-mark">
+                            <a
+                                href="../../"
+                                aria-label="OpenEM home"
+                                title="Open•EM"
+                            >
+                                <img
+                                    src="../../logo.png"
+                                    class="logo"
+                                    alt="OpenEM"
+                                />
+                            </a>
+                            <div class="bite-tag">
+                                EM<span class="em-bull"></span>Bite #4
+                            </div>
+                        </div>
+                    </header>
+                    <main>
+                        <section class="group" aria-labelledby="diversity">
+                            <div class="group-title" id="diversity">
+                                The Diversity
+                            </div>
+                            <div class="item">
+                                <h2>One program, many targets</h2>
+                                <!-- Boards and architectures. -->
+                            </div>
+                            <div class="item">
+                                <h2>Many ways to build</h2>
+                                <!-- Memory placement and toolchains. -->
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="dimensions">
+                            <div class="group-title" id="dimensions">
+                                The Dimensions
+                            </div>
+                            <div class="item">
+                                <h2>Beyond Space and Time</h2>
+                                <!-- Size, execution time and energy as three distinct measures. -->
+                            </div>
+                            <div class="item">
+                                <h2>Energy changes the tradeoff</h2>
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="workload">
+                            <div class="group-title" id="workload">
+                                The Workload
+                            </div>
+                            <div class="item">
+                                <h2>Wake &middot; Work &middot; Sleep</h2>
+                                <!-- SleepyRunnerP runs one CoreMark iteration per second. -->
+                            </div>
+                            <div class="item">
+                                <h2>One program, three perspectives</h2>
+                                <figure class="code">
+                                    <!-- Adapt Tour 104/01/01 for the narrow column. -->
+                                    <div class="figure-slot">
+                                        Build output &middot; Size in bytes
+                                    </div>
+                                    <div class="figure-slot">
+                                        Saleae Logic 2 &middot; Execution time
+                                    </div>
+                                    <div class="figure-slot">
+                                        Joulescope Viewer &middot; Power over
+                                        time
+                                    </div>
+                                    <figcaption>
+                                        SleepyRunnerP on the nRF52 DK
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="instrument">
+                            <div class="group-title" id="instrument">
+                                The Instrument
+                            </div>
+                            <div class="item">
+                                <h2>
+                                    Capture &middot; Analyze &middot; Compare
+                                </h2>
+                                <!-- Measure events and sleep, inspect scores and open waveforms. -->
+                            </div>
+                            <div class="item">
+                                <h2>Inside a capture collection</h2>
+                                <figure class="code">
+                                    <!-- Crop the SleepyRunnerP collection from Tour 104/04/01. -->
+                                    <div class="figure-slot collection">
+                                        EM•Scope capture table
+                                    </div>
+                                    <figcaption>
+                                        SleepyRunnerP capture collection
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="evidence">
+                            <div class="group-title" id="evidence">
+                                The Evidence
+                            </div>
+                            <div class="item">
+                                <h2>Work + Sleep &rarr; Score</h2>
+                            </div>
+                            <div class="item">
+                                <h2>Drill down</h2>
+                                <figure class="code">
+                                    <!-- Choose both traces from the collection above. Match axes, units and boundaries. -->
+                                    <div class="figure-slot waveform">
+                                        First capture waveform
+                                    </div>
+                                    <div class="figure-slot waveform">
+                                        Second capture waveform
+                                    </div>
+                                    <figcaption>
+                                        Two captures on a common scale
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="practice">
+                            <div class="group-title" id="practice">
+                                The Practice
+                            </div>
+                            <div class="item">
+                                <h2>BlueJoule origins</h2>
+                                <!-- Brief BlueJoule and EM•eralds heritage. -->
+                            </div>
+                            <div class="item">
+                                <h2>Change, measure, repeat</h2>
+                                <!-- Repeatable A/B comparisons for everyday development. -->
+                            </div>
+                        </section>
+
+                        <section class="group" aria-labelledby="emporium">
+                            <div class="group-title" id="emporium">
+                                The EM<span class="em-bull"></span>porium
+                            </div>
+                            <div class="item">
+                                <h2>
+                                    Energy Efficiency EM<span
+                                        class="em-bull"
+                                    ></span
+                                    >Tours
+                                </h2>
+                                <!-- Energy Efficiency completes the foundational tour sequence. -->
+                            </div>
+                            <div class="item">
+                                <h2>Try it yourself</h2>
+                                <p>
+                                    <a
+                                        class="repo-link"
+                                        href="https://www.openem.org/em-bites/03-bluejoule/"
+                                    >
+                                        Explore the BlueJoule Benchmark ➜
+                                    </a>
+                                </p>
+                                <p>
+                                    <a
+                                        class="repo-link"
+                                        href="https://www.openem.org/em-bites/02-tours/"
+                                    >
+                                        See how the EM<span
+                                            class="em-bull"
+                                        ></span
+                                        >Tours work ➜
+                                    </a>
+                                </p>
+                                <p>
+                                    <a
+                                        class="repo-link"
+                                        href="https://github.com/em-foundation/emporium/blob/main/docs/ReadMore.md"
+                                    >
+                                        Enter the EM<span class="em-bull"></span
+                                        >porium ➜
+                                    </a>
+                                </p>
+                            </div>
+                            <div class="closing">Beyond Space and Time</div>
+                        </section>
+
+                        <div class="footer-home" title="Open•EM">
+                            <a
+                                href="../../"
+                                class="footer-home-link"
+                                aria-label="OpenEM home"
+                                title="Open•EM"
+                            >
+                                <img
+                                    src="../../logo.png"
+                                    class="footer-logo"
+                                    alt="OpenEM"
+                                />
+                            </a>
+                        </div>
+                        <div class="article-meta">
+                            <time datetime="@@BUILD_DATETIME@@"
+                                >@@BUILD_TIMESTAMP@@</time
+                            >
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
