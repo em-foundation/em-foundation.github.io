@@ -143,20 +143,49 @@
                             </div>
                             <div class="item">
                                 <h2>One program, three perspectives</h2>
+                                <p>
+                                    Our <code>SleepyRunnerP</code> program wakes
+                                    once a second and runs <i>one</i> iteration
+                                    of the CoreMark algorithm.
+                                </p>
+                                <p>
+                                    Consider three perspectives of the same
+                                    program:
+                                </p>
                                 <figure class="code">
-                                    <!-- Adapt Tour 104/01/01 for the narrow column. -->
-                                    <div class="figure-slot">
-                                        Build output &middot; Size in bytes
-                                    </div>
-                                    <div class="figure-slot">
-                                        Saleae Logic 2 &middot; Execution time
-                                    </div>
-                                    <div class="figure-slot">
-                                        Joulescope Viewer &middot; Power over
-                                        time
-                                    </div>
-                                    <figcaption>
-                                        SleepyRunnerP on the nRF52 DK
+                                    <img
+                                        class="code-shot"
+                                        src="fig-1.png"
+                                        alt="SleepyRunnerP build output showing section sizes in bytes."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong
+                                            >EM<span class="em-bull"></span
+                                            >Script build</strong
+                                        >
+                                        &ndash; program code and data sizes
+                                    </figcaption>
+                                </figure>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-2.png"
+                                        alt="Saleae timing trace showing two brief debug pulses one second apart."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>Saleae Logic 2</strong>
+                                        &ndash; program execution time
+                                    </figcaption>
+                                </figure>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-3.png"
+                                        alt="Joulescope power trace showing two narrow WORK spikes with a long, low-power SLEEP interval between them."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>Joulescope Viewer</strong>
+                                        &ndash; program power consumption
                                     </figcaption>
                                 </figure>
                             </div>
