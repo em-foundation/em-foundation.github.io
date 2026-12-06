@@ -6,8 +6,17 @@
         <title>Introducing EM•Scope</title>
         <link rel="icon" type="image/png" href="../../favicon.png" />
         <link rel="stylesheet" href="../../article.css" />
-        <!-- Review only. Remove these styles when the figures replace the slots. -->
         <style>
+            .capture-callouts {
+                list-style: none;
+                padding: 0;
+                font-size: 0.94em;
+            }
+            .capture-callouts > .marker-item {
+                margin: 0;
+            }
+
+            /* Review only. Remove these styles when the figures replace the slots. */
             .figure-slot {
                 display: grid;
                 place-items: center;
@@ -20,9 +29,6 @@
             }
             .figure-slot + .figure-slot {
                 margin-top: 6px;
-            }
-            .figure-slot.collection {
-                min-height: 132px;
             }
             .figure-slot.waveform {
                 min-height: 100px;
@@ -199,19 +205,102 @@
                                 <h2>
                                     Capture &middot; Analyze &middot; Compare
                                 </h2>
-                                <!-- Measure events and sleep, inspect scores and open waveforms. -->
+                                <p>
+                                    Measuring a program&rsquo;s power
+                                    consumption can feel like a daunting task
+                                    &ndash; outside of our comfort zone.
+                                </p>
+                                <p>
+                                    EM<span class="em-bull"></span>Scope brings
+                                    that view to the <i>same</i> EM<span
+                                        class="em-bull"
+                                    ></span
+                                    >porium IDE used to build/run EM<span
+                                        class="em-bull"
+                                    ></span
+                                    >Script programs.
+                                </p>
+                                <p>
+                                    Capture a power trace, measure how much
+                                    energy your program uses, and then compare
+                                    runs.
+                                </p>
                             </div>
                             <div class="item">
                                 <h2>Inside a capture collection</h2>
+                                <p>
+                                    Once launched, EM<span
+                                        class="em-bull"
+                                    ></span
+                                    >Scope enables you to manage collections of
+                                    <i>program captures</i>:
+                                </p>
                                 <figure class="code">
-                                    <!-- Crop the SleepyRunnerP collection from Tour 104/04/01. -->
-                                    <div class="figure-slot collection">
-                                        EM•Scope capture table
-                                    </div>
-                                    <figcaption>
-                                        SleepyRunnerP capture collection
+                                    <img
+                                        class="code-shot"
+                                        src="fig-4.png"
+                                        alt="EM•Scope table comparing four SleepyRunnerP captures by sleep current, event energy, and EM•erald scores."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <code>SleepyRunnerP</code> program
+                                        captures
                                     </figcaption>
                                 </figure>
+                                <ol class="capture-callouts" role="list">
+                                    <li class="marker-item">
+                                        <span class="marker" aria-hidden="true"
+                                            >1</span
+                                        >
+                                        <span
+                                            >add a new
+                                            capture&thinsp;&hellip;</span
+                                        >
+                                    </li>
+                                    <li class="marker-item">
+                                        <span class="marker" aria-hidden="true"
+                                            >2</span
+                                        >
+                                        <span
+                                            >change analysis
+                                            settings&thinsp;&hellip;</span
+                                        >
+                                    </li>
+                                    <li class="marker-item">
+                                        <span class="marker" aria-hidden="true"
+                                            >3</span
+                                        >
+                                        <span
+                                            >project scores at another wake
+                                            interval&thinsp;&hellip;</span
+                                        >
+                                    </li>
+                                    <li class="marker-item">
+                                        <span class="marker" aria-hidden="true"
+                                            >4</span
+                                        >
+                                        <span
+                                            >click a column heading to
+                                            sort&thinsp;&hellip;</span
+                                        >
+                                    </li>
+                                    <li class="marker-item">
+                                        <span class="marker" aria-hidden="true"
+                                            >5</span
+                                        >
+                                        <span
+                                            >open a capture&rsquo;s
+                                            waveform&thinsp;&hellip;</span
+                                        >
+                                    </li>
+                                </ol>
+                                <p>
+                                    Besides SLEEP and WAKE measurements, EM<span
+                                        class="em-bull"
+                                        >eralds</span
+                                    >
+                                    scores rate each capture&rsquo;s overall
+                                    <i>energy efficiency</i>.
+                                </p>
                             </div>
                         </section>
 
