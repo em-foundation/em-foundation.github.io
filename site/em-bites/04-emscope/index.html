@@ -15,24 +15,6 @@
             .capture-callouts > .marker-item {
                 margin: 0;
             }
-
-            /* Review only. Remove these styles when the figures replace the slots. */
-            .figure-slot {
-                display: grid;
-                place-items: center;
-                min-height: 64px;
-                padding: 10px;
-                border: 1px dashed var(--muted);
-                color: var(--muted);
-                font-size: 13px;
-                text-align: center;
-            }
-            .figure-slot + .figure-slot {
-                margin-top: 6px;
-            }
-            .figure-slot.waveform {
-                min-height: 100px;
-            }
         </style>
     </head>
     <body>
@@ -325,9 +307,8 @@
                             <div class="item">
                                 <h2>Drill down</h2>
                                 <p>
-                                    Our two TI CC23xx captures run the same
-                                    program workload &ndash; one from FLASH, one
-                                    from SRAM.
+                                    These two TI CC23xx captures show the same
+                                    program running from FLASH and from SRAM.
                                 </p>
                                 <figure class="code">
                                     <img
@@ -336,17 +317,56 @@
                                         alt="The FLASH and SRAM captures draw 0.67 and 0.66 µA in SLEEP and use 116.35 and 70.13 µJ per WORK burst, respectively. At a one-second wake interval, their EM•erald scores are 7.83 and 12.84."
                                     />
                                 </figure>
+                                <p>
+                                    While SLEEP current remains similar, the
+                                    SRAM capture earns significantly more
+                                    EM<span class="em-bull"></span>eralds than
+                                    FLASH.
+                                </p>
+                                <p>
+                                    What makes SRAM so much more
+                                    <i>energy efficient</i> than FLASH?&thinsp;
+                                    Let's dive into their waveforms:
+                                </p>
                                 <figure class="code">
-                                    <div class="figure-slot waveform">
-                                        First capture waveform
-                                    </div>
-                                    <div class="figure-slot waveform">
-                                        Second capture waveform
-                                    </div>
-                                    <figcaption>
-                                        Two captures on a common scale
+                                    <img
+                                        class="code-shot"
+                                        src="fig-6.png"
+                                        alt="FLASH power trace. The highlighted WORK window lasts 17.85 ms and averages 6.52 mW."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>ti23-FLASH</strong>
+                                        &middot; 17.85&thinsp;ms
                                     </figcaption>
                                 </figure>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-7.png"
+                                        alt="SRAM power trace. The highlighted WORK window lasts 13.88 ms and averages 5.05 mW."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>ti23-SRAM</strong>
+                                        &middot; 13.88&thinsp;ms
+                                    </figcaption>
+                                </figure>
+                                <p>The difference shows up during WORK:</p>
+                                <p>
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
+                                    The SRAM burst takes
+                                    <strong>22% less time</strong>.<br />
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
+                                    Average power drops by <strong>23%</strong>.
+                                </p>
+                                <p>
+                                    With both factors lower, the SRAM run uses
+                                    about
+                                    <strong>40% less energy per burst</strong>.
+                                </p>
                             </div>
                         </section>
 
