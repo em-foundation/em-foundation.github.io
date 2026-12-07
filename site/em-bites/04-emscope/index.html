@@ -118,8 +118,8 @@
                                 <h2>Energy changes the tradeoff</h2>
                                 <p>
                                     Energy depends on how much power the MCU
-                                    draws and for how long.&thinsp; Your
-                                    program shapes both.
+                                    draws and for how long.&thinsp; Your program
+                                    shapes both.
                                 </p>
                                 <p>
                                     So does faster code imply less
@@ -294,8 +294,8 @@
                                     </li>
                                 </ol>
                                 <p>
-                                    Besides each capture&rsquo;s SLEEP and WORK readings, its EM<span
-                                        class="em-bull"
+                                    Besides each capture&rsquo;s SLEEP and WORK
+                                    readings, its EM<span class="em-bull"
                                         >eralds</span
                                     >
                                     scores rate overall
@@ -310,11 +310,33 @@
                             </div>
                             <div class="item">
                                 <h2>Work + Sleep &rarr; Score</h2>
+                                <p>
+                                    EM<span class="em-bull"></span>eralds
+                                    synthesize short bursts of WORK energy with
+                                    longer stretches of low-power SLEEP.
+                                </p>
+                                <p>
+                                    Use <i>less</i> energy per WORK burst or
+                                    draw <i>less</i>
+                                    power during SLEEP &ndash; either can raise
+                                    your score.
+                                </p>
                             </div>
                             <div class="item">
                                 <h2>Drill down</h2>
+                                <p>
+                                    Our two TI CC23xx captures run the same
+                                    program workload &ndash; one from FLASH, one
+                                    from SRAM.
+                                </p>
                                 <figure class="code">
-                                    <!-- Choose both traces from the collection above. Match axes, units and boundaries. -->
+                                    <img
+                                        class="code-shot"
+                                        src="fig-5.png"
+                                        alt="The FLASH and SRAM captures draw 0.67 and 0.66 µA in SLEEP and use 116.35 and 70.13 µJ per WORK burst, respectively. At a one-second wake interval, their EM•erald scores are 7.83 and 12.84."
+                                    />
+                                </figure>
+                                <figure class="code">
                                     <div class="figure-slot waveform">
                                         First capture waveform
                                     </div>
