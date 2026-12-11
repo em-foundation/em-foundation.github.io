@@ -228,6 +228,14 @@ figure.code figcaption {
     text-align: center;
 }
 
+.figure-divider {
+    width: 28%;
+    height: 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    margin: 1.1em auto;
+}
+
 .repo-link {
     font-size: 1.05rem;
     font-weight: 600;
@@ -334,4 +342,3 @@ code.cmd-cs {
     opacity: 0.65;
     font-size: 1.7em;
 }
-
