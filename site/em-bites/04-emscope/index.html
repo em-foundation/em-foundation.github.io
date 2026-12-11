@@ -43,6 +43,18 @@
                 font-size: 1.05em;
                 font-weight: 700;
             }
+
+            .perspective-copy {
+                display: grid;
+                grid-template-columns: 1.1em 1fr;
+                column-gap: 0;
+                font-size: 0.9em;
+            }
+
+            .perspective-number {
+                color: var(--accent);
+                font-weight: 700;
+            }
         </style>
     </head>
     <body>
@@ -212,7 +224,15 @@
                                 </p>
                                 <p>
                                     Consider these three perspectives of
-                                    <code>SleepyRunnerP</code>:
+                                    <code>SleepyRunnerP</code>:<br />
+                                </p>
+                                <p class="perspective-copy">
+                                    <span class="perspective-number">1</span>
+                                    <span>
+                                        We know how much <b>space</b> our
+                                        program requires without ever running
+                                        it.</span
+                                    >
                                 </p>
                                 <figure class="code">
                                     <img
@@ -228,73 +248,15 @@
                                         &ndash; program code and data sizes
                                     </figcaption>
                                 </figure>
-                                <p>
-                                    We know how much space our program requires
-                                    without ever running it.
-                                </p>
                                 <hr class="figure-divider" />
-                                <figure class="code">
-                                    <img
-                                        class="code-shot"
-                                        src="fig-2.png"
-                                        alt="Saleae timing trace showing two brief debug pulses one second apart."
-                                    />
-                                    <figcaption class="gallery-caption">
-                                        <strong>Saleae Logic 2</strong>
-                                        &ndash; program execution time
-                                    </figcaption>
-                                </figure>
-                                <p>
-                                    A logic analyzer reveals the timing of
-                                    program activities.&thinsp; Zoom in on a
-                                    debug pulse to measure the duration of WORK.
-                                </p>
-                                <hr class="figure-divider" />
-                                <figure class="code">
-                                    <img
-                                        class="code-shot"
-                                        src="fig-3.png"
-                                        alt="Joulescope power trace showing two narrow WORK spikes with a long, low-power SLEEP interval between them."
-                                    />
-                                    <figcaption class="gallery-caption">
-                                        <strong>Joulescope Viewer</strong>
-                                        &ndash; program power consumption
-                                    </figcaption>
-                                </figure>
-                                <p>
-                                    A power analyzer adds another dimension to
-                                    the timeline.&thinsp; The area under each
-                                    WORK burst tells us how much energy that
-                                    activity consumes.
-                                </p>
-                            </div>
-                            <div class="item">
-                                <h2>Alternative: Numbered perspectives</h2>
-                                <p>
-                                    <span class="marker">1</span>
-                                    The build tells us how much space our
-                                    program requires, including code and data,
-                                    without ever running it.
-                                </p>
-                                <figure class="code">
-                                    <img
-                                        class="code-shot"
-                                        src="fig-1.png"
-                                        alt="SleepyRunnerP build output showing section sizes in bytes."
-                                    />
-                                    <figcaption class="gallery-caption">
-                                        <strong
-                                            >EM<span class="em-bull"></span
-                                            >Script build</strong
-                                        >
-                                        &ndash; program code and data sizes
-                                    </figcaption>
-                                </figure>
-                                <p>
-                                    <span class="marker">2</span>
-                                    A logic analyzer reveals the timing of
-                                    program activities. Zoom in on a debug pulse
-                                    to measure the duration of WORK.
+                                <p class="perspective-copy">
+                                    <span class="perspective-number">2</span>
+                                    <span
+                                        >A logic analyzer reveals the
+                                        <b>timing</b> of program
+                                        activities.&thinsp; Zoom in on a debug
+                                        pulse to measure WORK duration.</span
+                                    >
                                 </p>
                                 <figure class="code">
                                     <img
@@ -307,12 +269,16 @@
                                         &ndash; program execution time
                                     </figcaption>
                                 </figure>
-                                <p>
-                                    <span class="marker">3</span>
-                                    A power analyzer adds another dimension to
-                                    the timeline. The area under each WORK burst
-                                    tells us how much energy that activity
-                                    consumes.
+                                <hr class="figure-divider" />
+                                <p class="perspective-copy">
+                                    <span class="perspective-number">3</span>
+                                    <span
+                                        >A power analyzer adds another dimension
+                                        to the timeline.&thinsp; The area under
+                                        each WORK burst tells us how much
+                                        <b>energy</b> that activity
+                                        consumes.</span
+                                    >
                                 </p>
                                 <figure class="code">
                                     <img
