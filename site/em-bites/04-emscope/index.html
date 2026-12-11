@@ -15,6 +15,34 @@
             .capture-callouts > .marker-item {
                 margin: 0;
             }
+            .score-formulas {
+                border: 1px solid var(--em-muted);
+                border-radius: 8px;
+                padding: 0.55em 0.7em;
+                font-family: ui-monospace, Consolas, monospace;
+                font-size: 0.9em;
+            }
+            .score-conversions {
+                display: block;
+                border-top: 1px solid var(--rule);
+                margin-top: 0.35em;
+                padding-top: 0.35em;
+            }
+            .amber-callout {
+                border: 1px solid #9d813b;
+                border-radius: 8px;
+                padding: 0.45em 0.7em;
+                font-size: 0.9em;
+            }
+            .score-examples {
+                padding-inline-start: 1.45em;
+            }
+            .score-examples > li::marker {
+                content: '➤ ';
+                color: var(--accent);
+                font-size: 1.05em;
+                font-weight: 700;
+            }
         </style>
     </head>
     <body>
@@ -68,13 +96,20 @@
                             <div class="item">
                                 <h2>Many ways to build</h2>
                                 <p>
-                                    EM<span class="em-bull"></span>Script also
+                                    EM<span class="em-bull"></span>Script
                                     supports alternate backend compilers within
                                     its build flow &ndash; usually LLVM and GCC.
                                 </p>
                                 <p>
-                                    On most supported boards, you can also
-                                    choose to run code from FLASH/CACHE or SRAM.
+                                    On most supported boards, you can further
+                                    choose to run code from FLASH/CACHE or else
+                                    SRAM.
+                                </p>
+                                <p>
+                                    But even with <i>identical</i> application
+                                    code, these choices can have a profound
+                                    impact on program size, execution time, and
+                                    <b>energy consumption</b>.
                                 </p>
                             </div>
                         </section>
@@ -109,6 +144,13 @@
                                     programs??&thinsp;
                                     <i>It depends&thinsp;!!</i>
                                 </p>
+                                <p class="amber-callout">
+                                    Unrolling a loop can
+                                    <i>decrease</i> execution time but
+                                    simultaneously <i>increase</i> code size and
+                                    potentially FLASH/CACHE pressure.&thinsp; So
+                                    will it save energy??
+                                </p>
                             </div>
                         </section>
 
@@ -124,9 +166,25 @@
                                     <i>long</i> stretches of SLEEP.
                                 </p>
                                 <p>
-                                    A program will often expend most of its
-                                    energy during WORK &ndash; while SLEEP
-                                    consumes most of its time.
+                                    WORK often consumes most of the energy
+                                    &ndash; while SLEEP consumes most of the
+                                    time.
+                                </p>
+                                <p>
+                                    As we <i>increase</i> the wake interval,
+                                    daily energy consumption
+                                    <i>decreases</i> &ndash; with SLEEP
+                                    accounting for an every larger share.
+                                </p>
+                                <p class="amber-callout">
+                                    A typical app may sample a sensor every
+                                    second, analyze data every minute, and
+                                    transmit results every hour.
+                                </p>
+                                <p>
+                                    By characterizing these activities
+                                    individually, we can better understand the
+                                    energy consumption of the entire system.
                                 </p>
                             </div>
                             <div class="item">
@@ -154,6 +212,10 @@
                                         &ndash; program code and data sizes
                                     </figcaption>
                                 </figure>
+                                <p>
+                                    The build tells you how much space your
+                                    program takes before you run it.
+                                </p>
                                 <figure class="code">
                                     <img
                                         class="code-shot"
@@ -165,6 +227,11 @@
                                         &ndash; program execution time
                                     </figcaption>
                                 </figure>
+                                <p>
+                                    A logic analyzer shows what happened
+                                    when.&thinsp; Zoom in on a debug pulse to
+                                    see how long one CoreMark iteration took.
+                                </p>
                                 <figure class="code">
                                     <img
                                         class="code-shot"
@@ -176,6 +243,12 @@
                                         &ndash; program power consumption
                                     </figcaption>
                                 </figure>
+                                <p>
+                                    A power analyzer adds power to the
+                                    timeline.&thinsp; The area under the burst
+                                    gives us the third measure &ndash; how much
+                                    energy it used.
+                                </p>
                             </div>
                         </section>
 
@@ -276,12 +349,25 @@
                                     </li>
                                 </ol>
                                 <p>
+                                    For these captures, we ran the workload once
+                                    a second so we could average several WORK
+                                    bursts in a short recording.&thinsp; Your
+                                    application might run the same task only
+                                    once an hour.
+                                </p>
+                                <p>
                                     Besides each capture&rsquo;s SLEEP and WORK
                                     readings, its EM<span class="em-bull"
                                         >eralds</span
                                     >
                                     scores rate overall
                                     <i>energy efficiency</i>.
+                                </p>
+                                <p>
+                                    Use the stopwatch
+                                    <span class="marker">3</span> to see how the
+                                    score would change at your
+                                    application&rsquo;s wake interval.
                                 </p>
                             </div>
                         </section>
@@ -294,14 +380,56 @@
                                 <h2>Work + Sleep &rarr; Score</h2>
                                 <p>
                                     EM<span class="em-bull"></span>eralds
-                                    synthesize short bursts of WORK energy with
-                                    longer stretches of low-power SLEEP.
+                                    combine WORK and SLEEP into a single
+                                    energy-efficiency score.&thinsp; Start with
+                                    average WORK time and energy, and average
+                                    SLEEP power.
+                                </p>
+                                <p class="score-formulas">
+                                    SLEEP time = interval &minus; WORK time<br />
+                                    SLEEP energy = SLEEP power &times; SLEEP
+                                    time<br />
+                                    Cycle energy = WORK energy + SLEEP energy<br />
+                                    J/day = cycle energy &times; cycles/day
+                                    <strong class="score-conversions">
+                                        EM<span class="em-bull"></span>eralds =
+                                        80 &divide; J/day<br />
+                                        J/day = 80 &divide; EM<span
+                                            class="em-bull"
+                                        ></span
+                                        >eralds
+                                    </strong>
+                                </p>
+                                <p class="amber-callout">
+                                    <strong>Why 80?</strong> A nominal CR2032
+                                    gives about 2,400&thinsp;J (225&thinsp;mAh
+                                    at 3&thinsp;V).&thinsp; Over 30 days,
+                                    that&rsquo;s 80&thinsp;J/day.
+                                </p>
+                                <ul class="score-examples">
+                                    <li>
+                                        <strong>Battery</strong> &ndash;
+                                        60&nbsp;EM<span class="em-bull"></span
+                                        >eralds means about five years on the
+                                        idealized CR2032 budget.
+                                    </li>
+                                    <li>
+                                        <strong>Energy harvesting</strong>
+                                        &ndash; 40&nbsp;EM<span
+                                            class="em-bull"
+                                        ></span
+                                        >eralds means a demand of
+                                        2&thinsp;J/day.
+                                    </li>
+                                </ul>
+                                <p>
+                                    We captured one WORK burst per second to get
+                                    several cycles in a short run.
                                 </p>
                                 <p>
-                                    Use <i>less</i> energy per WORK burst or
-                                    draw <i>less</i>
-                                    power during SLEEP &ndash; either can raise
-                                    your score.
+                                    The stopwatch reuses those measurements to
+                                    project longer intervals, like the 10-second
+                                    column.
                                 </p>
                             </div>
                             <div class="item">
@@ -367,6 +495,13 @@
                                     about
                                     <strong>40% less energy per burst</strong>.
                                 </p>
+                                <p>
+                                    Whole program fits in SRAM?&thinsp;
+                                    <strong
+                                        >Turn off FLASH and its cache</strong
+                                    >
+                                    if the chip lets you.
+                                </p>
                             </div>
                         </section>
 
@@ -403,19 +538,33 @@
                                     many activities on one platform.
                                 </p>
                                 <p>
-                                    <span class="step-bull" aria-hidden="true">➤</span>
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
                                     Read a sensor<br />
-                                    <span class="step-bull" aria-hidden="true">➤</span>
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
                                     Run an AI/ML algorithm<br />
-                                    <span class="step-bull" aria-hidden="true">➤</span>
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
                                     Transmit data wirelessly<br />
-                                    <span class="step-bull" aria-hidden="true">➤</span>
+                                    <span class="step-bull" aria-hidden="true"
+                                        >➤</span
+                                    >
                                     Log data to flash
                                 </p>
                                 <p>
-                                    Build, test, and measure each activity on its
-                                    own.&thinsp; When you change one, measure it
-                                    again.
+                                    Build, test, and measure each activity on
+                                    its own.
+                                </p>
+                                <p>
+                                    Save a baseline capture.&thinsp; Change one
+                                    setting, then rerun the same activity at the
+                                    same supply voltage and wake
+                                    interval.&thinsp; Use the same rule to mark
+                                    WORK in both captures.
                                 </p>
                                 <p>
                                     Combine those measurements for a
@@ -437,8 +586,9 @@
                                     >Tours
                                 </h2>
                                 <p>
-                                    The new tours guide you through real programs
-                                    and show you how to measure their energy use.
+                                    The new tours guide you through real
+                                    programs and show you how to measure their
+                                    energy use.
                                 </p>
                             </div>
                             <div class="item">
@@ -459,7 +609,10 @@
                                         class="repo-link"
                                         href="https://www.openem.org/em-bites/01-emscript/"
                                     >
-                                        Get to know EM<span class="em-bull"></span>Script ➜
+                                        Get to know EM<span
+                                            class="em-bull"
+                                        ></span
+                                        >Script ➜
                                     </a>
                                 </p>
                                 <p>
