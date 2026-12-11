@@ -20,7 +20,7 @@
                 border-radius: 8px;
                 padding: 0.55em 0.7em;
                 font-family: ui-monospace, Consolas, monospace;
-                font-size: 0.9em;
+                font-size: 0.85em;
             }
             .score-conversions {
                 display: block;
@@ -422,17 +422,17 @@
                             <div class="item">
                                 <h2>Work + Sleep &rarr; Score</h2>
                                 <p>
-                                    EM<span class="em-bull"></span>eralds
-                                    combine WORK and SLEEP into a single
-                                    energy-efficiency score.&thinsp; Start with
-                                    average WORK time and energy, and average
-                                    SLEEP power.
+                                    An EM<span class="em-bull"></span>erald
+                                    score combines WORK energy and SLEEP power
+                                    to quantify overall energy efficiency.
+                                    Higher scores mean less energy consumed.
                                 </p>
                                 <p class="score-formulas">
                                     SLEEP time = interval &minus; WORK time<br />
                                     SLEEP energy = SLEEP power &times; SLEEP
                                     time<br />
-                                    Cycle energy = WORK energy + SLEEP energy<br />
+                                    cycle energy = WORK energy + SLEEP energy<br />
+                                    cycles/day = 86,400 / interval (seconds)<br />
                                     J/day = cycle energy &times; cycles/day
                                     <strong class="score-conversions">
                                         EM<span class="em-bull"></span>eralds =
@@ -444,10 +444,10 @@
                                     </strong>
                                 </p>
                                 <p class="amber-callout">
-                                    <strong>Why 80?</strong> A nominal CR2032
-                                    gives about 2,400&thinsp;J (225&thinsp;mAh
-                                    at 3&thinsp;V).&thinsp; Over 30 days,
-                                    that&rsquo;s 80&thinsp;J/day.
+                                    <strong>Why 80?&thinsp;</strong> A nominal
+                                    CR2032 gives about 2,400&thinsp;J
+                                    (225&thinsp;mAh at 3&thinsp;V).&thinsp; Over
+                                    30 days, that&rsquo;s 80&thinsp;J/day.
                                 </p>
                                 <ul class="score-examples">
                                     <li>
@@ -466,13 +466,10 @@
                                     </li>
                                 </ul>
                                 <p>
-                                    We captured one WORK burst per second to get
-                                    several cycles in a short run.
-                                </p>
-                                <p>
-                                    The stopwatch reuses those measurements to
-                                    project longer intervals, like the 10-second
-                                    column.
+                                    We capture several WORK bursts at one-second
+                                    intervals.&thinsp; The stopwatch projects
+                                    energy consumption at longer intervals using
+                                    the same measurements.
                                 </p>
                             </div>
                             <div class="item">
@@ -489,10 +486,11 @@
                                     />
                                 </figure>
                                 <p>
-                                    While SLEEP current remains similar, the
-                                    SRAM capture earns significantly more
-                                    EM<span class="em-bull"></span>eralds than
-                                    FLASH.
+                                    SLEEP current barely changes, yet SRAM earns
+                                    substantially more EM<span
+                                        class="em-bull"
+                                    ></span
+                                    >eralds.
                                 </p>
                                 <p>
                                     What makes SRAM so much more
@@ -534,16 +532,13 @@
                                     Average power drops by <strong>23%</strong>.
                                 </p>
                                 <p>
-                                    With both factors lower, the SRAM run uses
-                                    about
-                                    <strong>40% less energy per burst</strong>.
+                                    Together, those gains cut energy per WORK
+                                    burst by about 40%.
                                 </p>
                                 <p>
-                                    Whole program fits in SRAM?&thinsp;
-                                    <strong
-                                        >Turn off FLASH and its cache</strong
-                                    >
-                                    if the chip lets you.
+                                    Whole program fits in SRAM?&thinsp; Power
+                                    down FLASH and its cache, if the chip
+                                    supports it.
                                 </p>
                             </div>
                         </section>
