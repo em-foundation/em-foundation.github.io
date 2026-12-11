@@ -268,6 +268,64 @@
                                     activity consumes.
                                 </p>
                             </div>
+                            <div class="item">
+                                <h2>Alternative: Numbered perspectives</h2>
+                                <p>
+                                    <span class="marker">1</span>
+                                    The build tells us how much space our
+                                    program requires, including code and data,
+                                    without ever running it.
+                                </p>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-1.png"
+                                        alt="SleepyRunnerP build output showing section sizes in bytes."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong
+                                            >EM<span class="em-bull"></span
+                                            >Script build</strong
+                                        >
+                                        &ndash; program code and data sizes
+                                    </figcaption>
+                                </figure>
+                                <p>
+                                    <span class="marker">2</span>
+                                    A logic analyzer reveals the timing of
+                                    program activities. Zoom in on a debug pulse
+                                    to measure the duration of WORK.
+                                </p>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-2.png"
+                                        alt="Saleae timing trace showing two brief debug pulses one second apart."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>Saleae Logic 2</strong>
+                                        &ndash; program execution time
+                                    </figcaption>
+                                </figure>
+                                <p>
+                                    <span class="marker">3</span>
+                                    A power analyzer adds another dimension to
+                                    the timeline. The area under each WORK burst
+                                    tells us how much energy that activity
+                                    consumes.
+                                </p>
+                                <figure class="code">
+                                    <img
+                                        class="code-shot"
+                                        src="fig-3.png"
+                                        alt="Joulescope power trace showing two narrow WORK spikes with a long, low-power SLEEP interval between them."
+                                    />
+                                    <figcaption class="gallery-caption">
+                                        <strong>Joulescope Viewer</strong>
+                                        &ndash; program power consumption
+                                    </figcaption>
+                                </figure>
+                            </div>
                         </section>
 
                         <section class="group" aria-labelledby="instrument">
