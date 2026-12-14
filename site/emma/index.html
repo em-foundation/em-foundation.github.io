@@ -1,67 +1,98 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Start a ten-round conversation with EM•MA, The EM Foundation's guide to Tiny Code for Tiny Chips.">
-  <title>Ten rounds with EM•MA | The EM Foundation</title>
-  <link rel="stylesheet" href="emma.css">
-  <link rel="icon" type="image/png" href="../favicon.png">
-</head>
-<body>
-  <main class="page">
-    <a class="brand" href="/" aria-label="The EM Foundation home">
-      <img src="../logo-full.png" alt="The EM Foundation">
-    </a>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <section class="card" aria-labelledby="title">
-      <p class="eyebrow">The EM Foundation invites you</p>
-      <h1 id="title">Ten rounds with EM•MA</h1>
-      <p class="intro">
-        Curious about <strong>“Tiny Code for Tiny Chips”</strong>?
-        Meet EM•MA, our conversational guide to EM•Script, EM•porium,
-        and energy-aware embedded software.
-      </p>
+        <title>Ten rounds with EM•MA | The EM Foundation</title>
+        <meta
+            name="description"
+            content="Meet EM•MA. Ask about Tiny Code for Tiny Chips and tell us which embedded workloads matter to you."
+        />
 
-      <form id="registration">
-        <label for="linkedin">Your public LinkedIn profile URL</label>
-        <input
-          id="linkedin"
-          name="linkedin"
-          type="url"
-          inputmode="url"
-          autocomplete="url"
-          placeholder="https://www.linkedin.com/in/your-profile/"
-          required
-          aria-describedby="privacy status"
-        >
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="stylesheet" href="../article.css" />
+        <link rel="stylesheet" href="emma.css" />
+    </head>
 
-        <p class="privacy" id="privacy">
-          We use this profile URL to associate your EM•MA conversation with
-          your professional profile. Foundation personnel may review the
-          conversation and use it to respond to questions or suggestions.
-        </p>
+    <body>
+        <div class="viewport">
+            <div class="page">
+                <div class="frame" role="document" aria-label="Ten rounds with EM•MA">
+                    <header class="masthead">
+                        <h1>
+                            Ten rounds with EM<span class="em-bull"></span>MA
+                        </h1>
 
-        <button class="button" type="submit">Continue to EM•MA</button>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-      </form>
+                        <div class="masthead-mark">
+                            <a href="/" aria-label="OpenEM home" title="Open•EM">
+                                <img src="../logo.png" class="logo" alt="OpenEM" />
+                            </a>
+                            <div class="bite-tag">Visitor invitation</div>
+                        </div>
+                    </header>
 
-      <aside class="notice">
-        <strong>Local development mode.</strong>
-        Your profile URL and visitor record stay in this browser's local
-        storage. Only a random visitor code is added to the Chatling URL.
-        This is a functional development prototype, not the live registration
-        service.
-      </aside>
-    </section>
+                    <main>
+                        <section class="group">
+                            <div class="group-title">Introducing EM<span class="em-bull"></span>MA</div>
 
-    <footer>
-      <a href="/">The EM Foundation</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://www.linkedin.com/company/the-em-foundation/">LinkedIn</a>
-    </footer>
-  </main>
+                            <div class="item compact-item">
+                                <h2>A conversation about tiny code</h2>
+                                <p>
+                                    Meet EM<span class="em-bull"></span>MA, The EM Foundation's guide to
+                                    <strong>Tiny Code for Tiny Chips</strong>.
+                                </p>
+                                <p>
+                                    Ask about EM<span class="em-bull"></span>Script, explore the evidence,
+                                    or tell us which workloads you'd like to see tackled next.
+                                </p>
+                            </div>
+                        </section>
 
-  <script src="emma.js"></script>
-</body>
+                        <section class="group">
+                            <div class="group-title">Let's get started</div>
+
+                            <div class="item compact-item invite-item">
+                                <h2>Ten rounds. Your questions.</h2>
+
+                                <form id="registration">
+                                    <label for="linkedin">Your LinkedIn profile URL</label>
+                                    <input
+                                        id="linkedin"
+                                        name="linkedin"
+                                        type="url"
+                                        inputmode="url"
+                                        autocomplete="url"
+                                        placeholder="https://www.linkedin.com/in/your-profile/"
+                                        required
+                                        aria-describedby="privacy status"
+                                    />
+
+                                    <p class="privacy" id="privacy">
+                                        We use this URL to associate your chat with your professional
+                                        profile. We don't send it to Chatling; only a random visitor ID
+                                        accompanies the conversation. Foundation personnel may review
+                                        the chat and follow up.
+                                    </p>
+
+                                    <button class="button" type="submit">Start ten rounds</button>
+                                    <p class="status" id="status" role="status" aria-live="polite"></p>
+                                </form>
+                            </div>
+                        </section>
+
+                        <div class="emma-footer">
+                            <a href="/">The EM Foundation</a>
+                            <span aria-hidden="true">·</span>
+                            <a href="https://www.linkedin.com/company/the-em-foundation/">
+                                LinkedIn
+                            </a>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        <script src="emma.js"></script>
+    </body>
 </html>
