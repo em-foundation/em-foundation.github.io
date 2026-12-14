@@ -84,8 +84,11 @@ form.addEventListener('submit', event => {
       document.createTextNode(' (opens in a new tab)')
     )
 
-    const opened = window.open(chatUrl.toString(), '_blank', 'noopener,noreferrer')
-    if (!opened) {
+    const chatWindow = window.open('about:blank', '_blank')
+    if (chatWindow) {
+      chatWindow.opener = null
+      chatWindow.location = chatUrl.toString()
+    } else {
       status.append(document.createTextNode(' Your browser blocked the new tab; use Open EM•MA above.'))
     }
   } catch (error) {
