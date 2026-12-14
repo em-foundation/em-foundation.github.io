@@ -78,10 +78,10 @@ form.addEventListener('submit', event => {
 
     status.replaceChildren(
       document.createTextNode(
-        `Visitor ID: ${visitor.visitorId} · Local visits: ${visitor.visitCount}. `
+        `Opening EM•MA… `
       ),
       link,
-      document.createTextNode(' (opens in a new tab)')
+      document.createTextNode('')
     )
 
     const chatWindow = window.open('about:blank', '_blank')
@@ -89,7 +89,7 @@ form.addEventListener('submit', event => {
       chatWindow.opener = null
       chatWindow.location = chatUrl.toString()
     } else {
-      status.append(document.createTextNode(' Your browser blocked the new tab; use Open EM•MA above.'))
+      status.append(document.createTextNode('Your browser blocked the new tab. Use the Open EM•MA link above.'))
     }
   } catch (error) {
     status.textContent = error.message || 'Registration could not be completed in this browser.'
