@@ -15,7 +15,7 @@ The page uses the larger full EM Foundation logo above the title. All EM•MA-sp
 
 Open `site/emma/index.html` directly in a desktop browser. No build step, package manager, server, or external JavaScript library is required.
 
-The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Meet EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel introduces the Foundation, its mission, and both initiatives. The LinkedIn disclosure sits below the start button in small print.
+The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Meet EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel introduces the Foundation, its mission, and both initiatives. The second invites visitors to ten rounds of Q&A; the button launches EM•MA. The LinkedIn disclosure sits below the button in small print.
 
 The form:
 1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
