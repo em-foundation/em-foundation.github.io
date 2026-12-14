@@ -9,13 +9,13 @@
 - `emma.js` — LinkedIn URL validation, local visitor registry, visitor-ID creation, and Chatling launch.
 - `README.md` — this workflow and limitations.
 
-The page uses the small OpenEM mark in the article masthead rather than the full Foundation logo. All EM•MA-specific code and state logic remains inside this folder.
+The page uses the larger full EM Foundation logo above the title. All EM•MA-specific code and state logic remains inside this folder.
 
 ## Local development
 
 Open `site/emma/index.html` directly in a desktop browser. No build step, package manager, server, or external JavaScript library is required.
 
-The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Introducing EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel now introduces the mission and both initiatives in two short sentences. The LinkedIn disclosure sits below the start button in small print, rather than interrupting the two-panel flow.
+The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Meet EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel introduces the Foundation, its mission, and both initiatives. The LinkedIn disclosure sits below the start button in small print.
 
 The form:
 1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
@@ -31,7 +31,7 @@ Chatling has already been observed to retain a test query parameter in its recor
 ## Important prototype limitation
 
 This is a **local-only functional prototype**, not the central pilot registration service:
-- The LinkedIn URL and visitor registry remain in the local browser's localStorage.
+- The LinkedIn URL and visitor registry remain in the local browser's localStorage. The page copy explains that the URL stays in this browser and supports repeat-visit recognition.
 - They are not transmitted to OpenEM.org or stored in a private central registry.
 - A different browser/device will create a different local record.
 - Clearing browser storage loses the local mapping.
