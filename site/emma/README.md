@@ -4,16 +4,18 @@
 
 ## Files
 
-- `index.html` — page structure and visitor disclosure.
-- `emma.css` — all page-specific styling.
+- `index.html` — compact, two-section invitation page using the shared EM•Bite article frame.
+- `emma.css` — small set of form and invitation-specific styles; typography, width, frame, colors, and responsive scaling come from `../article.css`.
 - `emma.js` — LinkedIn URL validation, local visitor registry, visitor-ID creation, and Chatling launch.
 - `README.md` — this workflow and limitations.
 
-The page reuses the existing parent-folder Foundation logo and favicon. All EM•MA-specific code and state logic is in this folder.
+The page uses the small OpenEM mark in the article masthead rather than the full Foundation logo. All EM•MA-specific code and state logic remains inside this folder.
 
 ## Local development
 
 Open `site/emma/index.html` directly in a desktop browser. No build step, package manager, server, or external JavaScript library is required.
+
+The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Introducing EM•MA** and **Let's get started**.
 
 The form:
 1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
@@ -22,9 +24,9 @@ The form:
 4. Records first/last visit timestamps and visit count in that browser.
 5. Opens the existing Chatling share page in a new tab with `?visitor=<opaque-id>`.
 
-Chatling has already been observed to retain a test query parameter in its recorded Page field. Repeat the test with the ID generated here and confirm the actual conversation record.
+The compact page does not display the visitor ID or visit count. It shows a short launch status and provides an **Open EM•MA** fallback link if the browser blocks the new tab.
 
-The page shows the generated visitor ID and local visit count, and supplies an **Open EM•MA** fallback link if the browser blocks the new tab.
+Chatling has already been observed to retain a test query parameter in its recorded Page field. Repeat the test with the ID generated here and confirm the actual conversation record.
 
 ## Important prototype limitation
 
