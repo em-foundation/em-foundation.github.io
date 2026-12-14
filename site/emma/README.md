@@ -15,7 +15,7 @@ The page uses the small OpenEM mark in the article masthead rather than the full
 
 Open `site/emma/index.html` directly in a desktop browser. No build step, package manager, server, or external JavaScript library is required.
 
-The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Introducing EM•MA** and **Let's get started**. The masthead places a larger OpenEM mark above a single-line title, with slightly more breathing room between text elements.
+The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Introducing EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel now introduces the mission and both initiatives in two short sentences. The LinkedIn disclosure sits below the start button in small print, rather than interrupting the two-panel flow.
 
 The form:
 1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
