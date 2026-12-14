@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Start a ten-round conversation with EM•MA, The EM Foundation's guide to Tiny Code for Tiny Chips.">
+  <title>Ten rounds with EM•MA | The EM Foundation</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    :root {
+      --emma-accent: #00cc99;
+      --emma-panel: #0b1024;
+      --emma-muted: #aeb8ca;
+    }
+
+    body {
+      min-height: 100vh;
+      text-align: left;
+    }
+
+    .emma-shell {
+      width: min(100% - 32px, 560px);
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+
+    .emma-brand {
+      display: block;
+      width: min(100%, 300px);
+      height: auto;
+      margin: 4px auto 28px;
+    }
+
+    .emma-card {
+      padding: clamp(22px, 5vw, 36px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: var(--emma-panel);
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+
+    .emma-eyebrow {
+      margin: 0 0 10px;
+      color: var(--emma-accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    .emma-intro {
+      margin: 0 0 26px;
+      color: #e1e6ef;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 9px;
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    input[type="url"] {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid #536078;
+      border-radius: 8px;
+      background: #fff;
+      color: #10182b;
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    input[type="url"]:focus {
+      outline: 3px solid rgba(0,204,153,.3);
+      border-color: var(--emma-accent);
+    }
+
+    .emma-disclosure {
+      margin: 14px 0 20px;
+      color: var(--emma-muted);
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+
+    .emma-button {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--emma-accent);
+      color: #061a20;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .emma-button:hover {
+      filter: brightness(1.06);
+    }
+
+    .emma-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .emma-prototype {
+      margin: 16px 0 0;
+      padding: 11px 13px;
+      border-left: 3px solid #e5b85c;
+      border-radius: 4px;
+      background: rgba(229,184,92,.09);
+      color: #f0dcae;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .emma-status {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: #fff;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .emma-footer {
+      margin: 22px 0 0;
+      color: #aeb8ca;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .emma-footer a {
+      color: #80ceff;
+    }
+  </style>
+</head>
+<body>
+  <main class="emma-shell">
+    <a href="/" aria-label="The EM Foundation home">
+      <img class="emma-brand" src="../logo-full.png" alt="The EM Foundation">
+    </a>
+
+    <section class="emma-card" aria-labelledby="emma-title">
+      <p class="emma-eyebrow">The EM Foundation invites you</p>
+      <h1 id="emma-title">Ten rounds with EM•MA</h1>
+      <p class="emma-intro">
+        Curious about <strong>“Tiny Code for Tiny Chips”</strong>?
+        Meet EM•MA, our conversational guide to EM•Script, EM•porium,
+        and energy-aware embedded software.
+      </p>
+
+      <form id="emma-registration" novalidate>
+        <label for="linkedin-url">Your public LinkedIn profile URL</label>
+        <input
+          id="linkedin-url"
+          name="linkedin"
+          type="url"
+          inputmode="url"
+          autocomplete="url"
+          placeholder="https://www.linkedin.com/in/your-profile/"
+          required
+          aria-describedby="emma-disclosure emma-status"
+        >
+        <p class="emma-disclosure" id="emma-disclosure">
+          We use this profile URL to associate your EM•MA conversation with
+          your professional profile. Foundation personnel may review the
+          conversation and use it to respond to your questions or suggestions.
+          This is a profile reference, not LinkedIn identity verification.
+        </p>
+        <button class="emma-button" type="submit">Continue to EM•MA</button>
+        <p class="emma-status" id="emma-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="emma-prototype">
+        Design preview only: registration, private recordkeeping, and the
+        Chatling handoff are not connected. Nothing entered here is transmitted
+        or stored.
+      </p>
+    </section>
+
+    <p class="emma-footer">
+      <a href="/">The EM Foundation</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/company/the-em-foundation/">LinkedIn</a>
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('emma-registration')
+    const input = document.getElementById('linkedin-url')
+    const status = document.getElementById('emma-status')
+
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+
+      let profile
+      try {
+        profile = new URL(input.value.trim())
+      } catch {
+        status.textContent = 'Please enter a complete LinkedIn profile URL.'
+        return
+      }
+
+      const validHost = profile.hostname === 'linkedin.com' ||
+        profile.hostname === 'www.linkedin.com'
+      const validPath = /^\/in\/[A-Za-z0-9_%.-]+\/?$/.test(profile.pathname)
+
+      if (profile.protocol !== 'https:' || !validHost || !validPath) {
+        status.textContent = 'Please use a public LinkedIn profile URL in the form linkedin.com/in/your-profile/.'
+        return
+      }
+
+      status.textContent = 'Preview only: this profile URL looks valid. The registration service is not connected yet.'
+    })
+  </script>
+</body>
+</html>
