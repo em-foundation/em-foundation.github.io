@@ -4,20 +4,22 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 18px 22px;
+    padding: 17px 18px 20px;
     text-align: center;
 }
 
 .emma-mark {
     display: block;
-    margin: 0 auto 9px;
+    margin: 0 auto 5px;
     line-height: 0;
 }
 
 .emma-mark img {
     display: block;
-    width: 62px;
-    height: 62px;
+    width: 158px;
+    height: auto;
+    max-height: 104px;
+    object-fit: contain;
     opacity: .96;
 }
 
@@ -38,7 +40,7 @@
 
 .compact-item {
     margin-top: 12px;
-    padding: 4px 0 12px;
+    padding: 5px 0 15px;
 }
 
 .compact-item h2 {
@@ -46,9 +48,9 @@
 }
 
 .compact-item p {
-    margin: 11px 0;
+    margin: 12px 0;
     font-size: 14px;
-    line-height: 1.48;
+    line-height: 1.5;
 }
 
 .invite-item {
@@ -88,10 +90,10 @@ input[type="url"]:focus {
 }
 
 .privacy {
-    margin: 10px 0 14px;
+    margin: 12px 0 0;
     color: var(--muted);
-    font-size: 10px;
-    line-height: 1.45;
+    font-size: 9px;
+    line-height: 1.4;
 }
 
 .button {
@@ -140,7 +142,7 @@ a:focus-visible {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 19px;
     padding-top: 10px;
     border-top: 1px solid var(--rule);
     font-size: 10px;
@@ -163,8 +165,8 @@ a:focus-visible {
     }
 
     .emma-mark img {
-        width: 60px;
-        height: 60px;
+        width: 150px;
+        max-height: 98px;
     }
 
     .emma-masthead h1 {
