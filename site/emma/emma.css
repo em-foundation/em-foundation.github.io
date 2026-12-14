@@ -115,6 +115,10 @@ input[type="url"]:focus {
     cursor: pointer;
 }
 
+.button .em-bull::before {
+    color: #071714;
+}
+
 .button:hover {
     filter: brightness(1.06);
 }
