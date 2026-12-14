@@ -96,6 +96,10 @@ input[type="url"]:focus {
     line-height: 1.4;
 }
 
+.invite-item .button {
+    margin-top: 6px;
+}
+
 .button {
     display: block;
     width: 100%;
