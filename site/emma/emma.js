@@ -1,5 +1,5 @@
+const REGISTER_URL = 'https://emma-register.bob-57d.workers.dev/'
 const CHATLING_URL = 'https://share.chatling.ai/s/AL9CNZPTE2z4XqJ'
-const STORAGE_KEY = 'em.foundation.emma.visitors.v1'
 
 const form = document.getElementById('registration')
 const input = document.getElementById('linkedin')
@@ -25,73 +25,54 @@ function normalizeProfileUrl(value) {
   return `https://www.linkedin.com${url.pathname.replace(/\/$/, '')}/`
 }
 
-function readRegistry() {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  return raw ? JSON.parse(raw) : {}
-}
+const button = form.querySelector('button[type="submit"]')
 
-function createVisitorId() {
-  if (crypto.randomUUID) {
-    return `v-${crypto.randomUUID().replaceAll('-', '')}`
-  }
-
-  const bytes = new Uint8Array(16)
-  crypto.getRandomValues(bytes)
-  return `v-${Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')}`
-}
-
-function registerLocalVisit(profileUrl) {
-  const registry = readRegistry()
-  const key = profileUrl.toLowerCase()
-  const now = new Date().toISOString()
-
-  const visitor = registry[key] || {
-    visitorId: createVisitorId(),
-    profileUrl,
-    firstSeenAt: now,
-    visitCount: 0
-  }
-
-  visitor.lastSeenAt = now
-  visitor.visitCount += 1
-  registry[key] = visitor
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(registry))
-  return visitor
-}
-
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault()
+  if (button.disabled) return
   status.textContent = ''
 
+  let profileUrl
   try {
-    const profileUrl = normalizeProfileUrl(input.value)
-    const visitor = registerLocalVisit(profileUrl)
-    const chatUrl = new URL(CHATLING_URL)
-    chatUrl.searchParams.set('visitor', visitor.visitorId)
+    profileUrl = normalizeProfileUrl(input.value)
+  } catch (error) {
+    status.textContent = error.message
+    return
+  }
+
+  button.disabled = true
+  input.disabled = true
+  status.textContent = 'Registering…'
+
+  try {
+    const resp = await fetch(REGISTER_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({profileUrl}),
+      credentials: 'omit',
+      cache: 'no-store'
+    })
+
+    if (!resp.ok) throw new Error('Registration temporarily unavailable. Please try again.')
+
+    const {chatUrl} = await resp.json()
+    const url = new URL(chatUrl)
+    const target = new URL(CHATLING_URL)
+
+    if (url.origin !== target.origin || url.pathname !== target.pathname ||
+        !/^v-[a-f0-9]{32}\.[1-9][0-9]*$/.test(url.searchParams.get('visitor') || '')) {
+      throw new Error('Invalid conversation link.')
+    }
 
     const link = document.createElement('a')
-    link.href = chatUrl.toString()
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
+    link.href = url.href
     link.textContent = 'Open EM•MA'
-
-    status.replaceChildren(
-      document.createTextNode(
-        `Opening EM•MA… `
-      ),
-      link,
-      document.createTextNode('')
-    )
-
-    const chatWindow = window.open('about:blank', '_blank')
-    if (chatWindow) {
-      chatWindow.opener = null
-      chatWindow.location = chatUrl.toString()
-    } else {
-      status.append(document.createTextNode('Your browser blocked the new tab. Use the Open EM•MA link above.'))
-    }
+    status.replaceChildren(document.createTextNode('Opening EM•MA… '), link)
+    window.location.assign(url.href)
   } catch (error) {
-    status.textContent = error.message || 'Registration could not be completed in this browser.'
+    status.textContent = error.message || 'Registration temporarily unavailable.'
+  } finally {
+    button.disabled = false
+    input.disabled = false
   }
 })
