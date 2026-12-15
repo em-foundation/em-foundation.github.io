@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask EM•MA</title>
+    <link rel="icon" href="../favicon.png" />
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0b0b0c; }
+        #chtl-inline-bot {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const visitor = new URLSearchParams(location.search).get('visitor')
+        if (!/^v-[a-f0-9]{32}\.[1-9][0-9]*$/.test(visitor || '')) {
+            location.replace('./index.html')
+        }
+        window.chtlConfig = { chatbotId: '1167117758', display: 'page_inline' }
+    </script>
+    <div id="chtl-inline-bot"></div>
+    <script>
+        if (/^v-[a-f0-9]{32}\.[1-9][0-9]*$/.test(visitor || '')) {
+            const script = document.createElement('script')
+            script.async = true
+            script.id = 'chtl-script'
+            script.dataset.id = '1167117758'
+            script.dataset.display = 'page_inline'
+            script.src = 'https://chatling.ai/js/embed.js'
+            document.body.append(script)
+        }
+    </script>
+</body>
+</html>
