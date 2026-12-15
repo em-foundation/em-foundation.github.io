@@ -70,6 +70,29 @@ label {
     font-weight: 650;
 }
 
+.profile-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.profile-label label {
+    margin-bottom: 0;
+}
+
+.profile-label a {
+    color: var(--em-muted);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.profile-label a:hover {
+    text-decoration: underline;
+}
+
 input[type="url"] {
     display: block;
     width: 100%;
