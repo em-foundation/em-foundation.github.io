@@ -83,10 +83,34 @@ label {
 }
 
 .profile-label a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     color: var(--em-muted);
     font-size: 12px;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.linkedin-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background: #0a66c2;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.rounds-toast {
+    margin-left: 0.25em;
+    font-size: 1em;
 }
 
 .profile-label a:hover {
