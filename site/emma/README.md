@@ -17,6 +17,17 @@ Open `site/emma/index.html` directly in a desktop browser. No build step, packag
 
 The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Meet EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel introduces the Foundation, its mission, and both initiatives. The second invites visitors to ten rounds of Q&A; the button launches EM•MA. The LinkedIn disclosure sits below the button in small print.
 
+## Editorial baseline — December 15, 2026
+
+Founder approved the local rendered mockup. Retain the larger Foundation logo, single-line **Ten rounds with EM•MA** masthead, and two short sections:
+
+- **Meet EM•MA** / **Tiny Code for Tiny Chips** — nonprofit identity, mission, EM•Script, and the EM•porium.
+- **Let's get started** / **Ten rounds of Q&A. 🍻** — one sentence explaining the greeting and ten conversational exchanges, LinkedIn profile URL, and **Meet EM•MA** launch button.
+
+The discreet blue LinkedIn mark and **Find yours ↗** link open `https://www.linkedin.com/in/me/` in a separate tab. Founder confirmed desktop redirect to the personal profile; mobile browser/app behavior remains unverified. The logo and sole footer link point to `https://www.openem.org/`. The button's middle dot uses dark text for contrast. Fine print describes the local-only registry and possible conversation review by The EM Foundation team.
+
+Editorial approval does not authorize deployment. Preserve the approved presentation while implementing the private registry and revising the disclosure to match actual production data handling. The agent must label each conversational response `ROUND 1 OF 10` through `ROUND 10 OF 10`, excluding its initial greeting; agent configuration and end-to-end round verification belong to the EM•MA AI Assistance L2.
+
 The form:
 1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
 2. Normalizes the URL.
