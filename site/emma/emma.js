@@ -64,11 +64,14 @@ form.addEventListener('submit', async event => {
       throw new Error('Invalid conversation link.')
     }
 
+    const chat = new URL('./chat.html', location.href)
+    chat.searchParams.set('visitor', url.searchParams.get('visitor'))
+
     const link = document.createElement('a')
-    link.href = url.href
+    link.href = chat.href
     link.textContent = 'Open EM•MA'
     status.replaceChildren(document.createTextNode('Opening EM•MA… '), link)
-    window.location.assign(url.href)
+    window.location.assign(chat.href)
   } catch (error) {
     status.textContent = error.message || 'Registration temporarily unavailable.'
   } finally {
