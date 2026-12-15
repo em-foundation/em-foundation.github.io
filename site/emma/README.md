@@ -1,4 +1,4 @@
-# EM•MA visitor invitation — local development prototype
+# EM•MA visitor invitation — backend integration pilot
 
 **Work only on the `dev` branch** of `em-foundation/em-foundation.github.io`.
 
@@ -6,7 +6,7 @@
 
 - `index.html` — compact, two-section invitation page using the shared EM•Bite article frame.
 - `emma.css` — small set of form and invitation-specific styles; typography, width, frame, colors, and responsive scaling come from `../article.css`.
-- `emma.js` — LinkedIn URL validation, local visitor registry, visitor-ID creation, and Chatling launch.
+- `emma.js` — LinkedIn URL validation, HTTPS registration request, and Chatling launch.
 - `README.md` — this workflow and limitations.
 
 The page uses the larger full EM Foundation logo above the title. All EM•MA-specific code and state logic remains inside this folder.
@@ -24,32 +24,15 @@ Founder approved the local rendered mockup. Retain the larger Foundation logo, s
 - **Meet EM•MA** / **Tiny Code for Tiny Chips** — nonprofit identity, mission, EM•Script, and the EM•porium.
 - **Let's get started** / **Ten rounds of Q&A. 🍻** — one sentence explaining the greeting and ten conversational exchanges, LinkedIn profile URL, and **Meet EM•MA** launch button.
 
-The discreet blue LinkedIn mark and **Find yours ↗** link open `https://www.linkedin.com/in/me/` in a separate tab. Founder confirmed desktop redirect to the personal profile; mobile browser/app behavior remains unverified. The logo and sole footer link point to `https://www.openem.org/`. The button's middle dot uses dark text for contrast. Fine print describes the local-only registry and possible conversation review by The EM Foundation team.
+The discreet blue LinkedIn mark and **Find yours ↗** link open `https://www.linkedin.com/in/me/` in a separate tab. Founder confirmed desktop redirect to the personal profile; mobile browser/app behavior remains unverified. The logo and sole footer link point to `https://www.openem.org/`. The button's middle dot uses dark text for contrast. Fine print now describes private persistent registration and possible conversation review by The EM Foundation team.
 
 Editorial approval does not authorize deployment. Preserve the approved presentation while implementing the private registry and revising the disclosure to match actual production data handling. The agent must label each conversational response `ROUND 1 OF 10` through `ROUND 10 OF 10`, excluding its initial greeting; agent configuration and end-to-end round verification belong to the EM•MA AI Assistance L2.
 
-The form:
-1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
-2. Normalizes the URL.
-3. Creates or reuses a random opaque visitor ID in this browser's localStorage.
-4. Records first/last visit timestamps and visit count in that browser.
-5. Opens the existing Chatling share page in a new tab with `?visitor=<opaque-id>`.
+The form validates and normalizes the profile URL, then POSTs it as JSON to the Cloudflare Worker at `https://emma-register.bob-57d.workers.dev/`. The Worker commits the private registry in `em-foundation/emma-data/visitors.json`, preserving a stable random visitor ID and incrementing the visit count. The response contains a Chatling URL with `?visitor=<opaque-id>.<visit-number>`. The browser validates the target and navigates in the same tab to avoid asynchronous popup restrictions. No GitHub token or browser-local registry is needed.
 
-The compact page does not display the visitor ID or visit count. It shows a short launch status and provides an **Open EM•MA** fallback link if the browser blocks the new tab.
+## Qualification limits
 
-Chatling has already been observed to retain a test query parameter in its recorded Page field. Repeat the test with the ID generated here and confirm the actual conversation record.
-
-## Important prototype limitation
-
-This is a **local-only functional prototype**, not the central pilot registration service:
-- The LinkedIn URL and visitor registry remain in the local browser's localStorage. The page copy explains that the URL stays in this browser and supports repeat-visit recognition.
-- They are not transmitted to OpenEM.org or stored in a private central registry.
-- A different browser/device will create a different local record.
-- Clearing browser storage loses the local mapping.
-- LocalStorage behavior for `file://` pages can vary by browser. If it is unavailable, test using a simple local static server or the dev preview; do not mistake that for a backend failure.
-- The visitor ID is opaque and is the only identity-related value passed to Chatling.
-
-The future hosted pilot needs a private server-side registration endpoint and persistent private store. Do not put personal profile URLs, visitor records, credentials, or secrets in this public repository.
+The Worker passed command-line repeat-registration tests with a fictitious profile. Browser integration, physical mobile behavior, actual Chatling Page attribution, concurrent updates, and abuse protection remain to be qualified. Local file testing currently relies on the temporary CORS null origin allowance; remove it before production. CORS is not authentication or abuse protection. Self-reported LinkedIn URLs do not authenticate identity. Do not put personal records or secrets in this public repository.
 
 ## Development / deployment discipline
 
@@ -57,7 +40,7 @@ The future hosted pilot needs a private server-side registration endpoint and pe
 - Pull `dev` locally, open `site/emma/index.html`, and test the complete Chatling launch.
 - Push changes to `dev`; GitHub Pages does not publish this branch.
 - Only after approval, merge `dev` into `main`. A push to `main` triggers the existing Pages deployment workflow.
-- Do not deploy this prototype as a public registration service until the central backend, privacy handling, and end-to-end attribution are implemented and reviewed.
+- Do not deploy this prototype as a public registration service until browser integration, privacy handling, abuse protection, and end-to-end attribution are qualified.
 
 ## Chatling target
 
@@ -65,4 +48,4 @@ The future hosted pilot needs a private server-side registration endpoint and pe
 
 Query parameter:
 
-`visitor=<random opaque visitor ID>`
+`visitor=<random opaque visitor ID>.<visit-number>`
