@@ -136,10 +136,10 @@ input[type="url"]:focus {
     outline-offset: 2px;
 }
 
-.privacy {
+.compact-item p.privacy {
     margin: 12px 0 0;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.4;
 }
 
