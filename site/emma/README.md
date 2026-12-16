@@ -1,4 +1,4 @@
-# EM•MA visitor invitation — local development prototype
+# EM•MA visitor invitation — backend integration pilot
 
 **Work only on the `dev` branch** of `em-foundation/em-foundation.github.io`.
 
@@ -6,39 +6,35 @@
 
 - `index.html` — compact, two-section invitation page using the shared EM•Bite article frame.
 - `emma.css` — small set of form and invitation-specific styles; typography, width, frame, colors, and responsive scaling come from `../article.css`.
-- `emma.js` — LinkedIn URL validation, local visitor registry, visitor-ID creation, and Chatling launch.
+- `emma.js` — LinkedIn URL validation, HTTPS registration request, and Chatling launch.
+- `chat.html` — embedded EMMA-2 inline chatbot, centered in a responsive 420px column.
+- `chat-test.html` — isolated widget experiment; not a production entry point.
 - `README.md` — this workflow and limitations.
 
-The page uses the small OpenEM mark in the article masthead rather than the full Foundation logo. All EM•MA-specific code and state logic remains inside this folder.
+The page uses the larger full EM Foundation logo above the title. All EM•MA-specific code and state logic remains inside this folder.
 
 ## Local development
 
 Open `site/emma/index.html` directly in a desktop browser. No build step, package manager, server, or external JavaScript library is required.
 
-The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Introducing EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel is titled “Ask us about ‘Tiny Code for Tiny Chips’” and introduces the mission and both initiatives in two short sentences. The larger full Foundation logo sits above the title. The LinkedIn disclosure sits below the start button in small print, rather than interrupting the two-panel flow.
+The page follows the established EM•Bite layout: a 420px article frame, shared typography and responsive mobile scaling, with two short sections: **Meet EM•MA** and **Let's get started**. The masthead uses the larger Foundation logo above a single-line title. The first panel introduces the Foundation, its mission, and both initiatives. The second invites visitors to ten rounds of Q&A; the button launches EM•MA. The LinkedIn disclosure sits below the button in small print.
 
-The form:
-1. Accepts a public LinkedIn profile URL of the form `https://www.linkedin.com/in/<slug>/`.
-2. Normalizes the URL.
-3. Creates or reuses a random opaque visitor ID in this browser's localStorage.
-4. Records first/last visit timestamps and visit count in that browser.
-5. Opens the existing Chatling share page in a new tab with `?visitor=<opaque-id>`.
+## Editorial baseline — December 15, 2026
 
-The compact page does not display the visitor ID or visit count. It shows a short launch status and provides an **Open EM•MA** fallback link if the browser blocks the new tab.
+Founder approved the local rendered mockup. Retain the larger Foundation logo, single-line **Ten rounds with EM•MA** masthead, and two short sections:
 
-Chatling has already been observed to retain a test query parameter in its recorded Page field. Repeat the test with the ID generated here and confirm the actual conversation record.
+- **Meet EM•MA** / **Tiny Code for Tiny Chips** — nonprofit identity, mission, EM•Script, and the EM•porium.
+- **Let's get started** / **Ten rounds of Q&A. 🍻** — one sentence explaining the greeting and ten conversational exchanges, LinkedIn profile URL, and **Meet EM•MA** launch button.
 
-## Important prototype limitation
+The discreet blue LinkedIn mark and **Find yours ↗** link open `https://www.linkedin.com/in/me/` in a separate tab. Founder confirmed desktop redirect to the personal profile; mobile browser/app behavior remains unverified. The logo and sole footer link point to `https://www.openem.org/`. The button's middle dot uses dark text for contrast. Fine print now describes private persistent registration and possible conversation review by The EM Foundation team.
 
-This is a **local-only functional prototype**, not the central pilot registration service:
-- The LinkedIn URL and visitor registry remain in the local browser's localStorage.
-- They are not transmitted to OpenEM.org or stored in a private central registry.
-- A different browser/device will create a different local record.
-- Clearing browser storage loses the local mapping.
-- LocalStorage behavior for `file://` pages can vary by browser. If it is unavailable, test using a simple local static server or the dev preview; do not mistake that for a backend failure.
-- The visitor ID is opaque and is the only identity-related value passed to Chatling.
+Editorial approval does not authorize deployment. Preserve the approved presentation while implementing the private registry and revising the disclosure to match actual production data handling. The Builder must label each conversational response `ROUND 1 OF 10` through `ROUND 10 OF 10`, excluding its initial greeting; agent configuration and end-to-end round verification belong to the EM•MA AI Assistance L2.
 
-The future hosted pilot needs a private server-side registration endpoint and persistent private store. Do not put personal profile URLs, visitor records, credentials, or secrets in this public repository.
+The form validates and normalizes the profile URL, then POSTs it as JSON to the Cloudflare Worker at `https://emma-register.bob-57d.workers.dev/`. The Worker commits the private registry in `em-foundation/emma-data/visitors.json`, preserving a stable random visitor ID and incrementing the visit count. The response contains a Chatling URL with `?visitor=<opaque-id>.<visit-number>`. The browser validates the existing Worker response and transfers its opaque visitor/visit identifier to `chat.html?visitor=...` in the same tab. The embedded Builder chatbot (ID 1167117758) records the host page URL. The Worker response contract remains unchanged for now. No GitHub token or browser-local registry is needed.
+
+## Qualification limits
+
+The Worker passed command-line repeat-registration tests with a fictitious profile. The isolated inline widget test demonstrated a fresh greeting after refresh on a local file and captured the full localhost Page URL with a fictitious visitor query parameter in the dashboard. The integrated registration-to-widget path, HTTP repeat-session behavior, physical mobile behavior, concurrent updates, and abuse protection remain to be qualified. Refresh may create multiple conversations under one visit identifier; retain distinct Chatling conversation IDs when harvesting. Local file testing currently relies on the temporary CORS null origin allowance; localhost HTTP testing of registration requires adding `http://localhost:8080` to the Worker allowlist. Remove temporary origins before production. CORS is not authentication or abuse protection. Self-reported LinkedIn URLs do not authenticate identity. Do not put personal records or secrets in this public repository.
 
 ## Development / deployment discipline
 
@@ -46,12 +42,12 @@ The future hosted pilot needs a private server-side registration endpoint and pe
 - Pull `dev` locally, open `site/emma/index.html`, and test the complete Chatling launch.
 - Push changes to `dev`; GitHub Pages does not publish this branch.
 - Only after approval, merge `dev` into `main`. A push to `main` triggers the existing Pages deployment workflow.
-- Do not deploy this prototype as a public registration service until the central backend, privacy handling, and end-to-end attribution are implemented and reviewed.
+- Do not deploy this prototype as a public registration service until browser integration, privacy handling, abuse protection, and end-to-end attribution are qualified.
 
 ## Chatling target
 
-`https://share.chatling.ai/s/AL9CNZPTE2z4XqJ`
+Embedded EMMA-2 chatbot ID `1167117758`. The original AI Agent share URL remains the validated registration response format pending Worker contract cleanup.
 
 Query parameter:
 
-`visitor=<random opaque visitor ID>`
+`visitor=<random opaque visitor ID>.<visit-number>`

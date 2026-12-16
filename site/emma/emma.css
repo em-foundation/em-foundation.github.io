@@ -1,0 +1,230 @@
+/* EM•MA invitation page — EM•Bite article template */
+
+.emma-masthead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 17px 18px 20px;
+    text-align: center;
+}
+
+.emma-mark {
+    display: block;
+    margin: 0 auto 5px;
+    line-height: 0;
+}
+
+.emma-mark img {
+    display: block;
+    width: 158px;
+    height: auto;
+    max-height: 104px;
+    object-fit: contain;
+    opacity: 0.96;
+}
+
+.emma-masthead h1 {
+    margin: 2px 0 0;
+    font-size: 25px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.emma-tag {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.compact-item {
+    margin-top: 12px;
+    padding: 5px 0 15px;
+}
+
+.compact-item h2 {
+    font-size: 17px;
+}
+
+.compact-item p {
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.invite-item {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+form {
+    margin-top: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.profile-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.profile-label label {
+    margin-bottom: 0;
+}
+
+.profile-label a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--em-muted);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.linkedin-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background: #0a66c2;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.rounds-toast {
+    margin-left: 0.25em;
+    font-size: 1em;
+}
+
+.profile-label a:hover {
+    text-decoration: underline;
+}
+
+input[type='url'] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 11px;
+    border: 1px solid #777780;
+    border-radius: 6px;
+    background: #fff;
+    color: #171719;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+input[type='url']:focus {
+    outline: 2px solid var(--em);
+    outline-offset: 2px;
+}
+
+.compact-item p.privacy {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.invite-item .button {
+    margin-top: 6px;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--em);
+    color: #071714;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button .em-bull::before {
+    color: #071714;
+}
+
+.button:hover {
+    filter: brightness(1.06);
+}
+
+.button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.status {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.status:empty {
+    display: none;
+}
+
+.status a {
+    color: var(--em);
+    font-weight: 650;
+}
+
+.emma-footer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 19px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+}
+
+.emma-footer a {
+    color: #00cc99;
+    text-decoration: none;
+}
+
+.emma-footer a:hover {
+    color: var(--em);
+    text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+    .emma-masthead {
+        padding-top: 17px;
+        padding-bottom: 20px;
+    }
+
+    .emma-mark img {
+        width: 150px;
+        max-height: 98px;
+    }
+
+    .emma-masthead h1 {
+        font-size: 23px;
+    }
+}
