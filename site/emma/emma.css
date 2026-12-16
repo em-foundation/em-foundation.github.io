@@ -20,7 +20,7 @@
     height: auto;
     max-height: 104px;
     object-fit: contain;
-    opacity: .96;
+    opacity: 0.96;
 }
 
 .emma-masthead h1 {
@@ -34,7 +34,7 @@
     margin-top: 7px;
     color: var(--muted);
     font-size: 10px;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
@@ -117,7 +117,7 @@ label {
     text-decoration: underline;
 }
 
-input[type="url"] {
+input[type='url'] {
     display: block;
     width: 100%;
     min-height: 44px;
@@ -131,7 +131,7 @@ input[type="url"] {
     letter-spacing: 0;
 }
 
-input[type="url"]:focus {
+input[type='url']:focus {
     outline: 2px solid var(--em);
     outline-offset: 2px;
 }
