@@ -204,7 +204,7 @@ a:focus-visible {
 }
 
 .emma-footer a {
-    color: var(--muted);
+    color: #00cc99;
     text-decoration: none;
 }
 
