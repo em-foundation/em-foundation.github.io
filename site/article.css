@@ -236,6 +236,20 @@ figure.code figcaption {
     margin: 1.1em auto;
 }
 
+/* Supplementary notes and references */
+.article-note,
+.amber-callout {
+    border: 1px solid #9d813b;
+    border-radius: 8px;
+    padding: 0.45em 0.7em;
+    font-size: 0.9em;
+}
+
+.article-note .repo-link,
+.amber-callout .repo-link {
+    font-size: inherit;
+}
+
 .repo-link {
     font-size: 1.05rem;
     font-weight: 600;
