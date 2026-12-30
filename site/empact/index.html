@@ -37,6 +37,19 @@
             .item h2 code {
                 font-size: 1em;
             }
+
+            .masthead h1 {
+                margin-top: 5px;
+            }
+
+            .masthead-mark {
+                gap: 4px;
+            }
+
+            .masthead-mark .bite-tag {
+                transform: translateY(4px);
+                font-size: 10px;
+            }
         </style>
     </head>
     <body>
@@ -65,6 +78,7 @@
                                     alt="OpenEM"
                                 />
                             </a>
+                            <div class="bite-tag">The EM Foundation</div>
                         </div>
                     </header>
                     <main>
@@ -126,20 +140,151 @@
                             <div class="item">
                                 <h2>BlueJoule&reg;</h2>
                             </div>
+                            <p>
+                                In partnership with Novel Bits, we extended
+                                BlueJoule beyond BLE advertising &ndash; adding
+                                GATT benchmarks for open and secure connections.
+                            </p>
+                            <p>
+                                We also expanded our published results across
+                                MCU platforms and software stacks &ndash;
+                                enabling objective comparisons of energy
+                                efficiency.
+                            </p>
+                            <p class="article-note">
+                                <a
+                                    class="repo-link"
+                                    href="https://novelbits.io/bluejoule/"
+                                >
+                                    BlueJoule Benchmarks ➜ </a
+                                ><br />
+                                <a
+                                    class="repo-link"
+                                    href="../em-bites/03-bluejoule/"
+                                >
+                                    EM<span class="em-bull"></span>Bite #3 –
+                                    BlueJoule Benchmark ➜
+                                </a>
+                            </p>
                             <div class="item">
                                 <h2><code>em.link.ble</code></h2>
                             </div>
+                            <p>
+                                Participating in the BlueJoule benchmarks, our
+                                optimized EM<span class="em-bull"></span>Script
+                                BLE stack consistently earned higher
+                                energy-efficiency scores than conventional
+                                stacks.
+                            </p>
+                            <p>
+                                Recent bulk-transfer experiments also matched
+                                Zephyr's throughput with comparable or lower
+                                transaction energy &ndash; and with up to
+                                10&times; less code.
+                            </p>
+                            <p class="article-note">
+                                <a
+                                    class="repo-link"
+                                    href="https://github.com/em-foundation/emporium/blob/dev/reports/013-ti23-secure-gatt-zephyr-vs-emscript.md"
+                                >
+                                    EMR 13 – Secure GATT ➜ </a
+                                ><br />
+                                <a
+                                    class="repo-link"
+                                    href="https://github.com/em-foundation/emporium/blob/dev/reports/016-bluejoule-ota-zephyr-versus-emscript.md"
+                                >
+                                    EMR 16 – Bulk BLE Data Transfer ➜
+                                </a>
+                            </p>
                             <div class="item">
                                 <h2>EM<span class="em-bull"></span>Scope</h2>
                             </div>
+                            <p>
+                                Originally developed for BlueJoule, the EM<span
+                                    class="em-bull"
+                                ></span
+                                >Scope CLI utility now forms an integral part of
+                                the EM<span class="em-bull"></span>porium GUI
+                                environment.
+                            </p>
+                            <p>
+                                EM<span class="em-bull"></span>Script
+                                application developers can measure, visualize,
+                                and optimize <i>energy consumption</i> (&mu;J)
+                                alongside code size (kB) and execution time
+                                (ms).
+                            </p>
+                            <p class="article-note">
+                                <a
+                                    class="repo-link"
+                                    href="../em-bites/04-emscope/"
+                                >
+                                    EM<span class="em-bull"></span>Bite #4 –
+                                    Introducing EM<span class="em-bull"></span
+                                    >Scope ➜
+                                </a>
+                            </p>
                             <div class="item">
                                 <h2>Documentation</h2>
                             </div>
+                            <p>
+                                Our mobile-friendly EM<span
+                                    class="em-bull"
+                                ></span
+                                >Bites introduce key concepts, while interactive
+                                EM<span class="em-bull"></span>Tours now cover a
+                                complete foundational curriculum.
+                            </p>
+                            <p>
+                                A collection of 17 technical reports also
+                                records experimental findings, quantitative
+                                comparisons, and architectural insights.
+                            </p>
+                            <p class="article-note">
+                                <a class="repo-link" href="../em-bites/">
+                                    Browse EM<span class="em-bull"></span>Bites
+                                    ➜ </a
+                                ><br />
+                                <a
+                                    class="repo-link"
+                                    href="../em-bites/02-tours/"
+                                >
+                                    EM<span class="em-bull"></span>Bite #2 –
+                                    Taking the EM<span class="em-bull"></span
+                                    >Tours ➜ </a
+                                ><br />
+                                <a
+                                    class="repo-link"
+                                    href="https://github.com/em-foundation/emporium/blob/dev/reports/README.md"
+                                >
+                                    Browse EM<span class="em-bull"></span
+                                    >Reports ➜
+                                </a>
+                            </p>
                             <div class="item">
                                 <h2>
                                     EM<span class="em-bull"></span>powerment
                                 </h2>
                             </div>
+                            <p>
+                                We launched EM<span class="em-bull"></span
+                                >powerment to incubate student-led EM<span
+                                    class="em-bull"
+                                ></span
+                                >Script projects by supplying hardware kits,
+                                technical guidance, and AI assistance.
+                            </p>
+                            <p>
+                                Students from UC Santa Barbara and Rice
+                                University have begun exploring projects in
+                                wireless connectivity, energy measurement, and
+                                biomedical wearables.
+                            </p>
+                            <p class="article-note">
+                                <a class="repo-link" href="../sbhacks/2027/">
+                                    EM Foundation at SB Hacks 2027 ➜
+                                </a>
+                            </p>
                         </section>
 
                         <section class="group" aria-labelledby="interlude">
@@ -149,6 +294,23 @@
                             <div class="item">
                                 <h2>Me, Myself, and AI</h2>
                             </div>
+                            <p>
+                                AI multiplied the contributions of individuals
+                                within our small organization &ndash; assisting
+                                us in producing most of our code and
+                                documentation in 2026.
+                            </p>
+                            <p>
+                                AI also participated in strategic planning for
+                                <b>The EM Foundation</b>
+                                &ndash; helping us evaluate opportunities,
+                                coordinate projects, and capture decisions.
+                            </p>
+                            <p>
+                                Looking ahead, we aim to make our accumulated
+                                organizational knowledge accessible to the
+                                broader embedded systems community through AI.
+                            </p>
                         </section>
 
                         <section class="group" aria-labelledby="prospect">
