@@ -79,19 +79,27 @@
         }
 
         @media (max-width: 520px) {
+            .container {
+                padding-top: 5px;
+            }
+
+            .logo {
+                margin-top: 0;
+            }
+
             .benchmark-note {
                 font-size: var(--mission-font-size);
-                margin-top: 42px;
+                margin-top: 24px;
             }
 
             .link-group {
                 width: fit-content;
                 max-width: 100%;
-                margin: 36px auto 0;
+                margin: 24px auto 0;
                 grid-template-columns: max-content max-content max-content;
                 font-size: min(0.82rem, 2.8vw);
                 column-gap: 0.5em;
-                row-gap: 1.6em;
+                row-gap: 1.2em;
             }
 
             .link-title {
@@ -108,7 +116,7 @@
             }
 
             footer {
-                margin-top: 40px;
+                margin-top: 20px;
                 font-size: 0.7rem;
             }
 
